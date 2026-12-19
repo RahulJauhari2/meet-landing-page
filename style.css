@@ -185,6 +185,7 @@ footer {
     }
     .hero {
         flex-direction: row;
+        align-items: center;
 
     }
     .btn-section {
