@@ -79,7 +79,7 @@ p {
     text-align: center;
     border: none;
     padding:16px 60px;
-    border-radius: 16px;
+    border-radius: 24px;
     cursor: pointer;
     font-weight: var(--fw-500);
 
