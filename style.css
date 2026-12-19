@@ -84,6 +84,9 @@ p {
     font-weight: var(--fw-500);
 
 }
+.btn:hover {
+    opacity: 80%;
+}
 .download-btn{
     background-color:var(--btn-color-teal);
     color:var(--color-white);
