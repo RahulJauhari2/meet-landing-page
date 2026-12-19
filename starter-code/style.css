@@ -5,16 +5,32 @@
 }
 :root {
     --space4:0.25rem;
+    /* font */
+    --ff:'Red Hat' , 'sans-serif';
+    --fw-500:500;
+    --fw-900:900;
+    
+
+    /* color  */
+    --btn-color-teal:teal;
+    --btn-color-teal-300:rgb(126, 242, 242);
+    --btn-color-purpl:purple;
+    --color-white:white;
 }
 header {
     text-align: center;
+    margin: calc(var(--space4) * 12);
+    padding: var(--space4);
 }
 body {
+    font-family: var(--ff);
     margin: 0 auto;
-    border: 1px solid red;
+    font-weight: var(--fw-500);
+    background-color: var(--color-white);
 }
 main {
-    max-width: 325px; 
+    min-width: 325px; 
+    margin: 0 auto;
 
 }
 .hero {
@@ -23,40 +39,69 @@ main {
     flex-direction: column;
     margin: var(--space4);
     gap:calc( var(--space4) * 3);
+    
+}
+.tablet-hero {
+    display: none;
 }
 .left > img , .right > img {
+    box-shadow: 0px 0px 10px hsla(234, 12%, 34%, 0.15);
     max-width: 100%;
     display: block;
     overflow: hidden;
     object-fit: cover;
+    border-radius: calc(var(--space4) * 2 );
 }
 h1 {
     margin-top: var(--space4);
     text-align: center;
+    font-weight: var(--fw-900);
 }
 h2 {
     text-align: center;
     margin-top: var(--space4);
+    font-weight: var(--fw-900);
 
 }
 p {
     padding:calc( var(--space4) * 2);
     margin-top: var(--space4);
+    text-align: center;
 }
-.btn {
+.btn-section {
     display: flex;
     flex-direction: column;
     gap:calc( var(--space4) * 4 );
     text-align: center;
     align-items: center;
 }
+.btn {
+    text-align: center;
+    border: none;
+    padding:16px 60px;
+    border-radius: 16px;
+    cursor: pointer;
+    font-weight: var(--fw-500);
+
+}
+.download-btn{
+    background-color:var(--btn-color-teal);
+    color:var(--color-white);
+}
+.info-btn{
+    background-color:var(--btn-color-purpl);
+    color: var(--color-white);
+}
+.version {
+    color: var(--btn-color-teal-300);
+}
+
 .img-contner {
-    display: flex;
-    flex-direction: column;
+    display:grid;
+    grid-template-columns: repeat(2 ,2fr);
     gap: var(--space4);
     margin: var(--space4);
     padding: var(--space4);
-    order: 3;
 }
 .img-contner > img {
     max-width: 100%;
@@ -66,11 +111,89 @@ p {
     border-radius: calc(var(--space4) * 2 );
 }
 footer {
-    margin-top: var(--space4);
+    display: flex;
+    flex-direction: column;
+    gap:calc(var(--space4) * 4);
     text-align: center;
-    background-image: url('./assets/mobile/image-footer.jpg');
+    align-items: center;
+    margin:calc( var(--space4) * 10 ) 0 0 0;
+    text-align: center;
+    background-image:linear-gradient( rgba(77, 150, 169 , 0.40) ,rgba(77, 150, 169 , 0.40) ),
+    url('./assets/mobile/image-footer.jpg');
     overflow: hidden;
     width: 100%;
     background-size: cover;
     background-position:center;
+    color: var(--color-white);
+    padding: calc(var(--space4)* 10 ) var(--space4);
+
+}
+.overline {
+    text-transform: uppercase;
+    color: var(--btn-color-teal);
+    opacity: 70%;
+}
+@media (min-width: 768px){
+    .img-contner {
+    display: grid;
+    grid-template-columns: repeat(4 , 1fr);
+    gap: var(--space4);
+    margin: var(--space4);
+    padding: var(--space4);
+}
+    .tablet-hero {
+        display: block;
+        max-width: 100%;
+        display: block;
+        overflow: hidden;
+        object-fit: cover;
+        border-radius: calc(var(--space4) * 2 );
+
+    }
+    main {
+        max-width: 1000px;
+    }
+    footer {
+        background-image:linear-gradient( rgba(77, 150, 169 , 0.40), rgba(77, 150, 169 , 0.40) ),
+        url('./assets/tablet/image-footer.jpg');
+    }
+    .left , .right{
+        display: none;
+    }
+
+}
+@media (min-width: 1024px){
+    .img-contner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space4);
+    margin: var(--space4);
+    padding: var(--space4);
+}
+
+    .left , .right {
+        display: block;
+    }
+    .tablet-hero {
+        display: none;
+    }
+    main {
+        max-width: 1100px;
+    }
+    .hero {
+        flex-direction: row;
+
+    }
+    .btn-section {
+        flex-direction: row;
+        
+    }
+    .img-contner{
+        flex-direction: row;
+    }
+    footer {
+        background-image:linear-gradient( rgba(77, 150, 169 , 0.40) ,rgba(77, 150, 169 , 0.40) ) , 
+        url('./assets/desktop/image-footer.jpg');
+        
+    }
 }
