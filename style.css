@@ -6,7 +6,7 @@
 :root {
     --space4:0.25rem;
     /* font */
-    --ff:'Red Hat' , 'sans-serif';
+    --ff:'Red Hat Display' , 'sans-serif';
     --fw-500:500;
     --fw-900:900;
     
@@ -196,6 +196,10 @@ footer {
         flex-direction: row;
     }
     footer {
+        justify-content: space-around;
+        flex-direction: row;
+        align-items: center;
+        align-items: center;
         background-image:linear-gradient( rgba(77, 150, 169 , 0.40) ,rgba(77, 150, 169 , 0.40) ) , 
         url('./assets/desktop/image-footer.jpg');
         
